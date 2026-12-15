@@ -7,47 +7,47 @@ Implementation language is TypeScript throughout (frontend, Amplify Gen 2 backen
 ## Tasks
 
 - [x] 1. Initialise the project
-  - [ ] 1.1 Scaffold the React, TypeScript, Vite and Amplify Gen 2 project
+  - [x] 1.1 Scaffold the React, TypeScript, Vite and Amplify Gen 2 project
     - Create `package.json`, Vite config, `tsconfig`, Tailwind CSS, shadcn/ui, Lucide React, React Router, Motion, React Hook Form, Zod, qrcode.react, Recharts-free custom vote bars dependencies
     - Create `amplify/backend.ts`, `amplify/auth/resource.ts`, `amplify/data/resource.ts` skeletons with region ap-southeast-1
     - _Requirements: 1.1, 1.2, 1.6_
-  - [ ] 1.2 Configure tooling and scripts
+  - [x] 1.2 Configure tooling and scripts
     - Add npm scripts dev, build, lint, typecheck, test, test:integration, test:e2e, seed:rooms, get-winner, check-deployment, verify-production
     - Configure ESLint, Vitest, React Testing Library, fast-check, aws-sdk-client-mock and Playwright
     - Add `.env.example` with documented placeholders and a `.gitignore` excluding `.env`, `amplify_outputs.json` and credentials
     - _Requirements: 1.3, 1.4, 1.5, 21.3_
 
 - [x] 2. Implement shared pure modules
-  - [ ] 2.1 Implement `shared/time.ts`, `shared/slots.ts` and `shared/schemas.ts`
+  - [x] 2.1 Implement `shared/time.ts`, `shared/slots.ts` and `shared/schemas.ts`
     - Asia/Kuala_Lumpur helpers, operating-hours check, 30-minute start options, slot expansion
     - Zod schemas for booking, vote and session input, shared by frontend and Lambdas
     - _Requirements: 5.2, 5.3, 5.4, 5.5, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 15.1, 15.3_
-  - [ ]* 2.2 Write property test for booking window validity
+  - [x]* 2.2 Write property test for booking window validity
     - **Property 1: Booking window validity**
     - **Validates: Requirements 5.2, 5.4, 5.5, 6.4, 6.5**
-  - [ ]* 2.3 Write property test for booking input validation
+  - [x]* 2.3 Write property test for booking input validation
     - **Property 2: Booking input validation**
     - **Validates: Requirements 6.2, 6.3, 6.6, 6.7**
-  - [ ]* 2.4 Write property test for slot expansion
+  - [x]* 2.4 Write property test for slot expansion
     - **Property 3: Slot expansion**
     - **Validates: Requirements 6.8**
-  - [ ] 2.5 Implement `shared/percentages.ts`, `outcome.ts`, `features.ts`, `qr.ts` and `prompt.ts`
+  - [x] 2.5 Implement `shared/percentages.ts`, `outcome.ts`, `features.ts`, `qr.ts` and `prompt.ts`
     - Feature catalog metadata only (id, title, description, icon name, colour)
     - `computeOutcome` with WINNER, TIE and NO_VOTES; `buildVotingUrl`; `buildCrewPrompt` without credentials
     - _Requirements: 8.4, 8.5, 8.7, 9.5, 9.6, 13.1, 13.3, 13.4, 13.8, 15.10_
-  - [ ]* 2.6 Write property test for voting URL round trip
+  - [x]* 2.6 Write property test for voting URL round trip
     - **Property 9: Voting URL round trip**
     - **Validates: Requirements 8.4, 8.5**
-  - [ ]* 2.7 Write property test for percentage calculation
+  - [x]* 2.7 Write property test for percentage calculation
     - **Property 10: Percentage calculation**
     - **Validates: Requirements 9.5, 9.6**
-  - [ ]* 2.8 Write property test for outcome computation
+  - [x]* 2.8 Write property test for outcome computation
     - **Property 14: Outcome computation**
     - **Validates: Requirements 13.1, 13.3, 13.4, 13.8**
-  - [ ]* 2.9 Write property test for duration validation
+  - [x]* 2.9 Write property test for duration validation
     - **Property 17: Duration validation**
     - **Validates: Requirements 15.1, 15.3**
-  - [ ]* 2.10 Write property test for Crew prompt contents
+  - [x]* 2.10 Write property test for Crew prompt contents
     - **Property 18: Crew prompt contents**
     - **Validates: Requirements 15.10**
 
