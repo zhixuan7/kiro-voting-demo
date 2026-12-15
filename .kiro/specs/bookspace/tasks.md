@@ -239,14 +239,14 @@ Implementation language is TypeScript throughout (frontend, Amplify Gen 2 backen
     - Admin authorization, real transactions, concurrent booking, subscription events, scheduled finalization, no public access to votes and results
     - _Requirements: 9.2, 12.7, 12.8, 12.9, 13.2, 14.3, 14.4, 23.2_
 
-- [ ] 16. Verify and report
+- [x] 16. Verify and report
   - [x] 16.1 Run lint, typecheck, unit and property tests, production build and available Playwright tests
     - Fix failures; record exact results
     - _Requirements: 23.1_
   - [x] 16.2 Review and refine the visual design at 375, 768, 1366 and 1920 widths
     - Fix overflow, missing images, broken routes and non-functional controls
     - _Requirements: 2.4_
-  - [ ] 16.3 Produce the completion report
+  - [x] 16.3 Produce the completion report
     - Files, structure, features, AWS resources defined, tests run and results, deployment readiness, environment variables, remaining manual AWS setup, next commands, unverified items; no claim of deployment or passing tests that did not occur
     - _Requirements: 19.5, 24.6_
 
