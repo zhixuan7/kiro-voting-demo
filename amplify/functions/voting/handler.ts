@@ -61,6 +61,7 @@ export const handler = async (event: AppSyncEvent): Promise<unknown> => {
       case 'getActiveVotingSession':
         return await getActiveVotingSession(d);
       case 'getVotingResults':
+      case 'onVotingResultsChanged': // subscription start; later events come from the mutations
         return await getVotingResults(d, String(args.sessionId));
       case 'listVotingSessions':
         return await listVotingSessions(d, event.identity);

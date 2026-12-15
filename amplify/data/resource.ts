@@ -196,6 +196,7 @@ const schema = a.schema({
     .subscription()
     .for([a.ref('submitVote'), a.ref('startVoting'), a.ref('closeVoting'), a.ref('finalizeVoting')])
     .arguments({ sessionId: a.string().required() })
+    .handler(a.handler.function(voting))
     .authorization((allow) => [allow.guest(), allow.authenticated('identityPool')]),
 });
 
