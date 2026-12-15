@@ -19,7 +19,7 @@ export function ToastViewport({ className, ...props }: ComponentPropsWithoutRef<
 export function Toast({ className, children, ...props }: ComponentPropsWithoutRef<typeof ToastPrimitive.Root>) {
   return (
     <ToastPrimitive.Root
-      className={cn('relative rounded-lg border border-line bg-card p-2 pr-5 shadow-raised', className)}
+      className={cn('relative rounded-lg border border-line bg-white p-2 pr-5 shadow-raised', className)}
       {...props}
     >
       {children}

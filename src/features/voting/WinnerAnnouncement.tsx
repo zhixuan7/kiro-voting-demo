@@ -30,7 +30,7 @@ export function WinnerAnnouncement({ counts, winnerId, stage = 'winner' }: Props
   const ranking = [...FEATURE_IDS].sort((a, b) => counts[b] - counts[a]);
 
   return (
-    <section aria-labelledby="winner-heading" className="relative overflow-hidden rounded-xl border border-line bg-card p-4 text-center shadow-card">
+    <section aria-labelledby="winner-heading" className="relative overflow-hidden rounded-xl border border-line bg-white p-4 text-center shadow-card">
       {!reduce && (
         <div aria-hidden="true" data-testid="celebration" className="pointer-events-none absolute inset-0">
           {[12, 30, 50, 70, 88].map((left, i) => (

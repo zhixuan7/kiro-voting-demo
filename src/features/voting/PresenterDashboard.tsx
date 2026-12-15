@@ -108,7 +108,7 @@ function Body({
 }) {
   if (!aggregate || state === 'waiting') {
     return (
-      <div role="status" className="rounded-xl border border-dashed border-line bg-card p-6 text-center">
+      <div role="status" className="rounded-xl border border-dashed border-line bg-white p-6 text-center">
         <h2 className="text-2xl font-bold">Waiting for a voting session</h2>
         <p className="mt-1 text-muted">The host has not started a voting session yet. This screen updates by itself.</p>
       </div>
@@ -126,7 +126,7 @@ function Body({
 
   return (
     <div className="grid gap-3 lg:grid-cols-[35%_1fr]">
-      <aside className="rounded-xl border border-line bg-card p-3 shadow-card">
+      <aside className="rounded-xl border border-line bg-white p-3 shadow-card">
         {showQr ? (
           <QrPanel url={votingUrl} />
         ) : (
@@ -141,7 +141,7 @@ function Body({
           <WinnerAnnouncement counts={counts} winnerId={outcome.winner!.featureId} />
         ) : (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-card p-2 shadow-card">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white p-2 shadow-card">
               <span className="inline-flex items-center gap-1 font-bold" data-testid="live-indicator">
                 {connected ? (
                   <>

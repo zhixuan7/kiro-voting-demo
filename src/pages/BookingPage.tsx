@@ -43,7 +43,7 @@ export function BookingPage() {
             ? 'We could not find a booking with that link in this browser.'
             : 'We could not load this booking. Please try again.'}
         </p>
-        <Link to="/" className="mt-3 inline-block rounded-md bg-brand-600 px-3 py-1.5 font-semibold text-white hover:bg-brand-strong">
+        <Link to="/" className="mt-3 inline-block rounded-md bg-brand-600 px-3 py-1.5 font-semibold text-white hover:bg-brand-700">
           Back to Home
         </Link>
       </section>
@@ -61,7 +61,7 @@ export function BookingPage() {
   ];
   return (
     <section className={shell}>
-      <div className="rounded-xl border border-line bg-card p-3 shadow-card">
+      <div className="rounded-xl border border-line bg-white p-3 shadow-card">
         <CheckCircle2 size={40} className="text-success" aria-hidden="true" />
         <h1 className="mt-1 text-3xl font-bold">Booking confirmed</h1>
         <p className="mt-2 text-sm text-muted">Booking reference</p>
