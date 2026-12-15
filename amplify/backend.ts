@@ -1,5 +1,5 @@
 import { defineBackend } from '@aws-amplify/backend';
-import { Effect, PolicyStatement } from 'aws-cdk-lib/aws-iam';
+import { Effect, Policy, PolicyStatement } from 'aws-cdk-lib/aws-iam';
 import { auth } from './auth/resource';
 import { data } from './data/resource';
 import { booking } from './functions/booking/resource';
@@ -11,6 +11,24 @@ import { createBookSpaceTables } from './tables';
 export const BOOKSPACE_REGION = 'ap-southeast-1';
 
 const backend = defineBackend({ auth, data, booking, voting, finalizer });
+
+// Cognito issues a separate role for Admin members. Give that role the same
+// public voting operations as guests. Admin mutations still require user-pool auth.
+const api = backend.data.resources.graphqlApi;
+const votingFields = [
+  'Query/fields/getActiveVotingSession',
+  'Query/fields/getVotingResults',
+  'Query/fields/getFinalizedVotingResult',
+  'Mutation/fields/submitVote',
+  'Subscription/fields/onVotingResultsChanged',
+];
+new Policy(api, 'AdminPublicVoting', {
+  roles: [backend.auth.resources.groups['Admin'].role],
+  statements: [new PolicyStatement({
+    actions: ['appsync:GraphQL'],
+    resources: votingFields.map((field) => `${api.arn}/types/${field}`),
+  })],
+});
 
 // Public self-service sign-up is disabled: only administrators create users.
 backend.auth.resources.cfnResources.cfnUserPool.adminCreateUserConfig = {
