@@ -7,11 +7,13 @@ interface Props {
   loading?: boolean;
   availability?: Record<string, Availability>;
   onBook: (room: RoomView) => void;
+  isFavourite?: (roomId: string) => boolean;
+  onToggleFavourite?: (room: RoomView) => void;
 }
 
 const gridClass = 'grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3';
 
-export function RoomGrid({ rooms, loading = false, availability = {}, onBook }: Props) {
+export function RoomGrid({ rooms, loading = false, availability = {}, onBook, isFavourite, onToggleFavourite }: Props) {
   if (loading) {
     return (
       <div className={gridClass} aria-busy="true" aria-label="Loading rooms">
@@ -24,7 +26,14 @@ export function RoomGrid({ rooms, loading = false, availability = {}, onBook }: 
   return (
     <div className={gridClass}>
       {rooms.map((room) => (
-        <RoomCard key={room.id} room={room} availability={availability[room.id] ?? 'unknown'} onBook={onBook} />
+        <RoomCard
+          key={room.id}
+          room={room}
+          availability={availability[room.id] ?? 'unknown'}
+          onBook={onBook}
+          isFavourite={isFavourite?.(room.id) ?? false}
+          onToggleFavourite={onToggleFavourite}
+        />
       ))}
     </div>
   );

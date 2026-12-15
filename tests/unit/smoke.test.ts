@@ -19,14 +19,14 @@ const read = (f: string) => readFileSync(f, 'utf8');
 const sourceFiles = () => text([...walk(join(root, 'src')), ...walk(join(root, 'shared')), ...walk(join(root, 'scripts')), ...walk(join(root, 'amplify')), ...walk(join(root, 'docs')), ...walk(join(root, 'tests')), ...walk(join(root, '.kiro'))]).filter((f) => !f.endsWith('smoke.test.ts'));
 const KEY_PATTERNS = [/AKIA[0-9A-Z]{16}/, /ASIA[0-9A-Z]{16}/, /aws_secret_access_key\s*[=:]\s*\S{20,}/i, /-----BEGIN (RSA |EC )?PRIVATE KEY-----/];
 describe('smoke scans', () => {
-  it('has no candidate feature controls in the initial UI', () => {
+  it('has no controls for features that have not won the vote', () => {
     const ui = walk(join(root, 'src')).filter((f) => /\.tsx?$/.test(f) && !f.includes('.test.'));
     for (const f of ui) {
       const body = read(f);
-      // Voting metadata may name the icons. Interactive favourite/dark-mode/share controls may not exist elsewhere.
+      // Voting metadata may name the icons. FAVOURITE won the vote and is implemented. Dark mode and share are not.
       if (f.endsWith(join('voting', 'featureUi.tsx'))) continue;
-      expect(body, f).not.toMatch(/\b(Heart|Moon|Share2)\b/);
-      expect(body, f).not.toMatch(/navigator\.share|prefers-color-scheme|Favourites only|Switch to (dark|light) mode/);
+      expect(body, f).not.toMatch(/\b(Moon|Share2)\b/);
+      expect(body, f).not.toMatch(/navigator\.share|prefers-color-scheme|Switch to (dark|light) mode/);
       expect(body, f).not.toMatch(/classList\.(add|toggle)\(['"]dark['"]/);
     }
   });

@@ -1,4 +1,4 @@
-import { Building2, CheckCircle2, Users, XCircle } from 'lucide-react';
+import { Building2, CheckCircle2, Heart, Users, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -10,19 +10,34 @@ interface Props {
   room: RoomView;
   availability: Availability;
   onBook: (room: RoomView) => void;
+  isFavourite?: boolean;
+  onToggleFavourite?: (room: RoomView) => void;
 }
 
-export function RoomCard({ room, availability, onBook }: Props) {
+export function RoomCard({ room, availability, onBook, isFavourite = false, onToggleFavourite }: Props) {
   const [src, setSrc] = useState(room.image);
   return (
     <Card className="flex flex-col overflow-hidden">
-      <img
-        src={src}
-        alt={`${room.name} meeting room`}
-        loading="lazy"
-        onError={() => setSrc(FALLBACK_ROOM_IMAGE)}
-        className="h-[200px] w-full object-cover"
-      />
+      <div className="relative">
+        <img
+          src={src}
+          alt={`${room.name} meeting room`}
+          loading="lazy"
+          onError={() => setSrc(FALLBACK_ROOM_IMAGE)}
+          className="h-[200px] w-full object-cover"
+        />
+        {onToggleFavourite && (
+          <button
+            type="button"
+            aria-pressed={isFavourite}
+            aria-label={isFavourite ? `Remove ${room.name} from favourites` : `Add ${room.name} to favourites`}
+            onClick={() => onToggleFavourite(room)}
+            className="absolute right-1 top-1 inline-flex h-5 w-5 items-center justify-center rounded-md border border-line bg-white text-danger shadow-sm transition-colors hover:bg-danger-bg"
+          >
+            <Heart size={20} aria-hidden="true" fill={isFavourite ? 'currentColor' : 'none'} />
+          </button>
+        )}
+      </div>
       <div className="flex flex-1 flex-col gap-1 p-2">
         <div className="flex items-start justify-between gap-1">
           <h3 className="text-lg font-bold">{room.name}</h3>

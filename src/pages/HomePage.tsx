@@ -1,4 +1,7 @@
+import { Heart } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { useFavourites } from '@/features/favourites/useFavourites';
 import { BookingFilters, defaultSearch, type RoomSearch } from '@/features/booking/BookingFilters';
 import { BookingModal } from '@/features/booking/BookingModal';
 import { Hero } from '@/features/booking/Hero';
@@ -17,6 +20,9 @@ export function HomePage({ now }: { now?: Date } = {}) {
   const initial = useMemo(() => defaultSearch(now), [now]);
   const [search, setSearch] = useState<RoomSearch>(initial);
   const [selected, setSelected] = useState<RoomView | null>(null);
+  const { isFavourite, toggle, count: favouriteCount } = useFavourites();
+  const [favouritesOnly, setFavouritesOnly] = useState(false);
+  const visibleRooms = favouritesOnly ? rooms.filter((r) => isFavourite(r.id)) : rooms;
 
   // Room data comes from the backend. Images and ordering come from the bundled catalogue; if the request fails the
   // bundled catalogue is shown so the page stays usable.
@@ -70,15 +76,39 @@ export function HomePage({ now }: { now?: Date } = {}) {
         <BookingFilters onSearch={onSearch} now={now} />
       </div>
       <section aria-labelledby="rooms-heading" className="mx-auto max-w-page px-2 py-5 md:px-3">
-        <h2 id="rooms-heading" className="mb-2 text-2xl font-bold">
-          Meeting rooms
-        </h2>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h2 id="rooms-heading" className="text-2xl font-bold">
+            Meeting rooms
+          </h2>
+          <Button
+            variant={favouritesOnly ? 'primary' : 'secondary'}
+            aria-pressed={favouritesOnly}
+            onClick={() => setFavouritesOnly((v) => !v)}
+          >
+            <Heart size={16} aria-hidden="true" fill={favouritesOnly ? 'currentColor' : 'none'} /> Favourites only
+          </Button>
+        </div>
         {searchError && (
           <p role="status" className="mb-2 text-sm text-muted">
             Live availability is unavailable right now. Capacity is shown and the booking is checked when you confirm.
           </p>
         )}
-        <RoomGrid rooms={rooms} loading={loading} availability={availability} onBook={setSelected} />
+        {favouritesOnly && !loading && visibleRooms.length === 0 ? (
+          <p role="status" className="rounded-lg border border-line bg-white p-3 text-muted">
+            {favouriteCount === 0
+              ? 'No favourite rooms yet. Select the heart on a room card to add it, then use Favourites only to see it here.'
+              : 'None of your favourite rooms are available in this list.'}
+          </p>
+        ) : (
+          <RoomGrid
+            rooms={visibleRooms}
+            loading={loading}
+            availability={availability}
+            onBook={setSelected}
+            isFavourite={isFavourite}
+            onToggleFavourite={(room) => toggle(room.id)}
+          />
+        )}
       </section>
       <VoteBanner />
       <BookingModal room={selected} search={search} onClose={() => setSelected(null)} />
