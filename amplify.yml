@@ -4,17 +4,28 @@ backend:
     build:
       commands:
         - nvm use 22
-        - npm ci --cache .npm --prefer-offline
-        - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+        - npm ci --cache .npm --prefer-offline --no-audit --no-fund
+        - |
+          # Include shared Lambda imports, dependencies and build configuration.
+          set -eo pipefail
+          fingerprint=$(git ls-tree -r HEAD -- amplify shared package.json package-lock.json 'tsconfig*.json' amplify.yml .npmrc | sha256sum | cut -d' ' -f1)
+          key="bookspaceBackend$(printf '%s' "$AWS_APP_ID/$AWS_BRANCH" | sha256sum | cut -c1-16)"
+          previous=$(envCache --get "$key" || true)
+          if [ -n "$fingerprint" ] && [ "$previous" = "$fingerprint" ] && [ "${FORCE_BACKEND_DEPLOY:-0}" != 1 ]; then
+            echo "BookSpace backend unchanged. Reusing deployed outputs."
+            npx ampx generate outputs --branch "$AWS_BRANCH" --app-id "$AWS_APP_ID" --out-dir .
+          else
+            echo "Deploying BookSpace backend."
+            envCache --set "$key" pending
+            npx ampx pipeline-deploy --branch "$AWS_BRANCH" --app-id "$AWS_APP_ID" || exit 1
+            envCache --set "$key" "$fingerprint"
+          fi
+        - test -s amplify_outputs.json
 frontend:
   phases:
-    preBuild:
-      commands:
-        - nvm use 22
-        - npm ci --cache .npm --prefer-offline
-        - npx ampx generate outputs --branch $AWS_BRANCH --app-id $AWS_APP_ID --out-dir .
     build:
       commands:
+        - nvm use 22
         - npm run build
   artifacts:
     baseDirectory: dist
@@ -22,5 +33,4 @@ frontend:
       - '**/*'
   cache:
     paths:
-      - node_modules/**/*
       - .npm/**/*

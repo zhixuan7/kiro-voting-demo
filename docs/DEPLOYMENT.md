@@ -7,7 +7,7 @@ Nothing here is run automatically. Creating the backend creates billable AWS res
 3. **Sandbox (optional).** Run `npx ampx sandbox` to deploy an isolated backend and generate `amplify_outputs.json`. Run `npx ampx sandbox delete` to remove it. The first use in an account/region needs CDK bootstrap (`npx cdk bootstrap aws://<ACCOUNT_ID>/ap-southeast-1`).
 4. **Connect Amplify Hosting.** In the Amplify console choose Host web app, GitHub, select the repository and `main`. Amplify detects `amplify.yml`.
 5. **Service role.** Attach a service role that can deploy the backend. See docs/iam/README.md.
-6. **Deploy `main`.** The build runs `npm ci`, `npx ampx pipeline-deploy`, generates `amplify_outputs.json`, runs `npm run build` and publishes `dist`. Frontend-only changes do not recreate data tables, and production tables are retained.
+6. **Deploy `main`.** The build installs once and caches npm downloads. It deploys the backend on a cold build or when amplify/, shared/, dependencies, TypeScript configuration or the build specification change. Otherwise it fetches the current branch outputs before building dist. Set FORCE_BACKEND_DEPLOY=1 in Amplify for backend environment changes or drift, then unset after a successful deployment. Include any new backend input paths in the fingerprint in amplify.yml. Frontend-only changes do not recreate data tables, and production tables are retained.
 7. **SPA rewrites.** Apply `amplify-rewrites.json` so direct loads of `/voting`, `/vote` and `/admin` return `index.html`: Console, Hosting, Rewrites and redirects, Open text editor, paste the file contents. CLI: `aws amplify update-app --app-id <APP_ID> --custom-rules file://amplify-rewrites.json`.
 8. **Create an administrator.**
    ```
