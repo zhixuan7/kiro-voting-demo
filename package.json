@@ -15,7 +15,8 @@
     "seed:rooms": "node scripts/seed-rooms.mjs",
     "get-winner": "node scripts/get-winner.mjs",
     "check-deployment": "node scripts/check-deployment.mjs",
-    "verify-production": "node scripts/verify-production.mjs"
+    "verify-production": "node scripts/verify-production.mjs",
+    "discover-config": "node scripts/discover-config.mjs"
   },
   "dependencies": {
     "@aws-amplify/ui-react": "^6.9.0",
@@ -46,6 +47,7 @@
     "@aws-sdk/client-dynamodb": "^3.723.0",
     "@aws-sdk/client-secrets-manager": "^3.1190.0",
     "@aws-sdk/lib-dynamodb": "^3.723.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.17.0",
     "@playwright/test": "^1.49.1",
     "@tailwindcss/vite": "^4.0.0",

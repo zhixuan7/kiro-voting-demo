@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadFinalizedResults",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:Query"],
+      "Resource": [
+        "arn:aws:dynamodb:ap-southeast-1:<ACCOUNT_ID>:table/<FINALIZED_RESULTS_TABLE_NAME>",
+        "arn:aws:dynamodb:ap-southeast-1:<ACCOUNT_ID>:table/<FINALIZED_RESULTS_TABLE_NAME>/index/entity-finalizedAt"
+      ]
+    },
+    {
+      "Sid": "ReadAmplifyDeploymentStatus",
+      "Effect": "Allow",
+      "Action": ["amplify:GetJob", "amplify:ListJobs", "amplify:GetBranch", "amplify:GetApp"],
+      "Resource": [
+        "arn:aws:amplify:ap-southeast-1:<ACCOUNT_ID>:apps/<AMPLIFY_APP_ID>",
+        "arn:aws:amplify:ap-southeast-1:<ACCOUNT_ID>:apps/<AMPLIFY_APP_ID>/branches/*"
+      ]
+    }
+  ]
+}

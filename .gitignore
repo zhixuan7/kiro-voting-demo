@@ -15,3 +15,4 @@ test-results
 credentials
 .aws
 .DS_Store
+dist-e2e

@@ -26,7 +26,7 @@ export function AppShell() {
             <NavLink to="/" aria-label="BookSpace home">
               <Logo />
             </NavLink>
-            <nav aria-label="Main" className="flex justify-center gap-1">
+            <nav aria-label="Main" className="order-last col-span-2 flex justify-center gap-1 md:order-none md:col-span-1">
               <NavLink to="/" end className={tabClass}>
                 Home
               </NavLink>

@@ -180,62 +180,62 @@ Implementation language is TypeScript throughout (frontend, Amplify Gen 2 backen
 - [x] 11. Checkpoint - Application features
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 12. Implement Kiro Crew and operations scripts
-  - [ ] 12.1 Implement `scripts/get-winner.mjs`
+- [x] 12. Implement Kiro Crew and operations scripts
+  - [x] 12.1 Implement `scripts/get-winner.mjs`
     - AWS SDK v3 with default credential chain, strongly consistent `GetItem`, explicit session ID, optional `--latest` via the `entity-finalizedAt` index, catalog and consistency validation, JSON output and non-zero exit codes, clear missing-credentials message
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7_
-  - [ ]* 12.2 Write property test for winner result validation
+  - [x]* 12.2 Write property test for winner result validation
     - **Property 19: Winner result validation**
     - **Validates: Requirements 17.2, 17.3, 17.5**
-  - [ ] 12.3 Implement `scripts/check-deployment.mjs`
+  - [x] 12.3 Implement `scripts/check-deployment.mjs`
     - Amplify SDK job lookup for app and branch, optional commit filter, wait with configurable timeout, status, commit ID and URL output, non-zero on failure or timeout
     - _Requirements: 20.1, 20.2, 20.3, 20.4_
-  - [ ]* 12.4 Write property test for deployment job selection
+  - [x]* 12.4 Write property test for deployment job selection
     - **Property 20: Deployment job selection**
     - **Validates: Requirements 20.2, 20.4**
-  - [ ] 12.5 Implement `scripts/verify-production.mjs`
+  - [x] 12.5 Implement `scripts/verify-production.mjs`
     - Read-only HTTP checks of home, room data, /voting and /vote routes; optional feature-specific checks; never writes
     - _Requirements: 20.5, 20.6, 20.7_
-  - [ ] 12.6 Implement `scripts/seed-rooms.mjs`
+  - [x] 12.6 Implement `scripts/seed-rooms.mjs`
     - Idempotent `PutItem` of the six rooms with deterministic ids; local-mode fixtures isolated by table prefix; no production fake votes
     - _Requirements: 5.10, 22.1, 22.2, 22.3_
-  - [ ]* 12.7 Write property test for room seeding idempotence
+  - [x]* 12.7 Write property test for room seeding idempotence
     - **Property 21: Room seeding idempotence**
     - **Validates: Requirements 22.1**
-  - [ ] 12.8 Implement `scripts/discover-config.mjs`
+  - [x] 12.8 Implement `scripts/discover-config.mjs`
     - Resolve app URL and physical Finalized_Results_Table name from CloudFormation or Amplify outputs without hardcoded IDs
     - _Requirements: 19.3, 19.4_
-  - [ ] 12.9 Write script unit tests with mocked AWS clients
+  - [x] 12.9 Write script unit tests with mocked AWS clients
     - get-winner: valid winner, open session, unknown feature, tie, inconsistent data, missing credentials, `ConsistentRead` set; check-deployment and verify-production with mocks
     - _Requirements: 17.1, 17.3, 17.4, 20.1, 20.3, 20.5, 20.6_
 
-- [ ] 13. Configure deployment and IAM
-  - [ ] 13.1 Create `amplify.yml` and the SPA rewrite configuration
+- [x] 13. Configure deployment and IAM
+  - [x] 13.1 Create `amplify.yml` and the SPA rewrite configuration
     - `npm ci`, backend pipeline deploy, `amplify_outputs.json` generation, Vite build to `dist`, caching, rewrite rule that excludes static assets
     - _Requirements: 3.6, 19.1, 19.2_
-  - [ ] 13.2 Create IAM policy templates
+  - [x] 13.2 Create IAM policy templates
     - Kiro Crew read-only policy (table `GetItem`/`Query`, index, Amplify `GetJob`/`ListJobs`/`GetBranch`/`GetApp`) with resource ARN placeholders, plus sandbox and Amplify service-role guidance
     - _Requirements: 17.7, 21.1, 21.2_
 
-- [ ] 14. Write steering and documentation
-  - [ ] 14.1 Create steering documents and `AGENTS.md`
+- [x] 14. Write steering and documentation
+  - [x] 14.1 Create steering documents and `AGENTS.md`
     - `.kiro/steering/product.md`, `tech.md`, `structure.md`, `development-rules.md`, root `AGENTS.md`, with the 12-step agent workflow and the explicit load-instructions note for Kiro Crew
     - _Requirements: 18.1, 18.2, 18.4, 18.5_
   - [x] 14.2 Create `docs/FEATURE_CATALOG.md`
     - Specifications only for FAVOURITE, DARK_MODE and SHARE, no implementation code
     - _Requirements: 18.3_
-  - [ ] 14.3 Create the remaining documentation
+  - [x] 14.3 Create the remaining documentation
     - `README.md` (Mermaid architecture), `docs/DEPLOYMENT.md`, `KIRO_CREW_SETUP.md`, `KIRO_CREW_PROMPTS.md`, `DEMO_RUNBOOK.md`, `SECURITY.md`, including the guest-voting limitation and test-tier separation
     - _Requirements: 11.11, 19.5, 21.2, 21.4, 23.2, 24.1, 24.2, 24.3, 24.4, 24.5_
 
-- [ ] 15. Add end-to-end, smoke and integration tests
-  - [ ] 15.1 Add smoke scans
+- [x] 15. Add end-to-end, smoke and integration tests
+  - [x] 15.1 Add smoke scans
     - Fail if candidate feature controls exist in the initial UI, if credentials appear in source or the built bundle, or if VITE_ variables hold sensitive values
     - _Requirements: 1.5, 8.8, 10.5, 21.5, 23.3, 23.4_
-  - [ ] 15.2 Add Playwright tests
+  - [x] 15.2 Add Playwright tests
     - Every route resolves on direct load and refresh, responsive layouts at 375, 768, 1366 and 1920 widths, axe checks, mobile voting flow with a mocked API
     - _Requirements: 2.4, 2.6, 3.1, 23.5_
-  - [ ]* 15.3 Add AWS-sandbox integration tests
+  - [x]* 15.3 Add AWS-sandbox integration tests
     - Admin authorization, real transactions, concurrent booking, subscription events, scheduled finalization, no public access to votes and results
     - _Requirements: 9.2, 12.7, 12.8, 12.9, 13.2, 14.3, 14.4, 23.2_
 
