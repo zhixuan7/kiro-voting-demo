@@ -302,3 +302,9 @@ describe('useLiveResults', () => {
     }
   });
 });
+
+it('does not mistake failed session requests for an empty session', async () => {
+  renderApp(<PresenterDashboard />, createMockApi({ getActiveVotingSession: vi.fn().mockRejectedValue(new Error('offline')) }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Could not load voting results');
+  expect(screen.queryByText('Waiting for a voting session')).not.toBeInTheDocument();
+});

@@ -23,15 +23,15 @@ function getDeps(): FinalizerDeps {
   return deps;
 }
 
-/** Handles AppSync operations and the EventBridge one-minute schedule (events without `info`). */
+/** Handles AppSync operations and the EventBridge one-minute schedule (events without GraphQL arguments). */
 export const handler = async (event: AppSyncEvent | { source?: string }): Promise<unknown> => {
   const d = getDeps();
-  if (!('info' in event)) {
+  if (!('arguments' in event)) {
     const summary = await finalizeExpiredSessions(d);
     log('finalizer.sweep', summary);
     return summary;
   }
-  const field = event.info.fieldName;
+  const field = event.fieldName ?? event.info?.fieldName;
   try {
     switch (field) {
       case 'finalizeVoting':

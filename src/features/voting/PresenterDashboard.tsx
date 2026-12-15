@@ -86,7 +86,7 @@ export function PresenterDashboard() {
           Could not load voting results. Retrying every few seconds.
         </p>
       )}
-      {loading ? (
+      {error && !aggregate ? null : loading ? (
         <Skeleton className="h-[420px]" aria-label="Loading voting session" />
       ) : (
         <Body aggregate={aggregate} state={state} now={now} connected={connected} />

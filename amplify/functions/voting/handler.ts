@@ -44,7 +44,7 @@ function getDeps(): Promise<VotingDeps> {
 
 export const handler = async (event: AppSyncEvent): Promise<unknown> => {
   const d = await getDeps();
-  const field = event.info.fieldName;
+  const field = event.fieldName ?? event.info?.fieldName;
   const args = event.arguments;
   try {
     switch (field) {

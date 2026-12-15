@@ -37,7 +37,7 @@ function getDeps(): BookingDeps {
 
 export const handler = async (event: AppSyncEvent): Promise<unknown> => {
   const { store, now } = getDeps();
-  const field = event.info.fieldName;
+  const field = event.fieldName ?? event.info?.fieldName;
   const args = event.arguments;
   try {
     switch (field) {
