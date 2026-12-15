@@ -12,10 +12,10 @@ export const SheetDescription = DialogPrimitive.Description;
 export function SheetContent({ className, children, ...props }: ComponentPropsWithoutRef<typeof DialogPrimitive.Content>) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-ink/50" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-scrim/50" />
       <DialogPrimitive.Content
         className={cn(
-          'fixed inset-y-0 right-0 z-50 w-full max-w-[420px] overflow-y-auto bg-white p-3 shadow-raised',
+          'fixed inset-y-0 right-0 z-50 w-full max-w-[420px] overflow-y-auto bg-card p-3 shadow-raised',
           className,
         )}
         {...props}

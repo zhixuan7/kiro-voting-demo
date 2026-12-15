@@ -63,7 +63,7 @@ export function BookingFilters({ onSearch, now = new Date() }: { onSearch: (sear
     <form
       onSubmit={submit}
       aria-label="Find a room"
-      className="mx-auto -mt-4 max-w-page rounded-xl border border-line bg-white p-3 shadow-card md:mx-3 lg:mx-auto"
+      className="mx-auto -mt-4 max-w-page rounded-xl border border-line bg-card p-3 shadow-card md:mx-3 lg:mx-auto"
     >
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5 lg:items-end">
         <label className={field}>

@@ -25,6 +25,8 @@ describe('smoke scans', () => {
       const body = read(f);
       // Voting metadata may name the icons. Interactive favourite/dark-mode/share controls may not exist elsewhere.
       if (f.endsWith(join('voting', 'featureUi.tsx'))) continue;
+      // DARK_MODE won the vote and is implemented in src/features/theme.
+      if (f.includes(join('src', 'features', 'theme') + '/') || f.includes(join('src', 'features', 'theme') + '\\')) continue;
       expect(body, f).not.toMatch(/\b(Heart|Moon|Share2)\b/);
       expect(body, f).not.toMatch(/navigator\.share|prefers-color-scheme|Favourites only|Switch to (dark|light) mode/);
       expect(body, f).not.toMatch(/classList\.(add|toggle)\(['"]dark['"]/);

@@ -12,9 +12,9 @@ interface FeatureStyle {
 }
 
 export const FEATURE_STYLES: Record<FeatureId, FeatureStyle> = {
-  FAVOURITE: { Icon: Heart, bar: 'bg-rose-600', soft: 'bg-rose-50', text: 'text-rose-700' },
-  DARK_MODE: { Icon: Moon, bar: 'bg-violet-600', soft: 'bg-violet-50', text: 'text-violet-700' },
-  SHARE: { Icon: Share2, bar: 'bg-blue-600', soft: 'bg-blue-50', text: 'text-blue-700' },
+  FAVOURITE: { Icon: Heart, bar: 'bg-rose-600', soft: 'bg-rose-50 dark:bg-rose-950', text: 'text-rose-700 dark:text-rose-300' },
+  DARK_MODE: { Icon: Moon, bar: 'bg-violet-600', soft: 'bg-violet-50 dark:bg-violet-950', text: 'text-violet-700 dark:text-violet-300' },
+  SHARE: { Icon: Share2, bar: 'bg-blue-600', soft: 'bg-blue-50 dark:bg-blue-950', text: 'text-blue-700 dark:text-blue-300' },
 };
 
 export type DisplayState = 'waiting' | 'scheduled' | 'open' | 'closed' | 'winner' | 'tie' | 'no-votes';
