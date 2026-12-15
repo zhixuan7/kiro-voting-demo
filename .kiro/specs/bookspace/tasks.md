@@ -54,28 +54,28 @@ Implementation language is TypeScript throughout (frontend, Amplify Gen 2 backen
 - [x] 3. Checkpoint - Shared modules
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 4. Implement the design system and application shell
-  - [ ] 4.1 Implement design tokens, fonts, logo and shadcn/ui components
+- [x] 4. Implement the design system and application shell
+  - [x] 4.1 Implement design tokens, fonts, logo and shadcn/ui components
     - Tailwind theme with the specified palette, 8px spacing, radii, shadows, focus rings, tabular numerals, reduced-motion handling
     - Custom BookSpace logo component; Button, Dialog, Sheet, Skeleton, Toast, Input, Select, Card components
     - _Requirements: 2.1, 2.2, 2.3, 2.5, 2.6, 2.7, 2.8_
-  - [ ] 4.2 Implement routing and `AppShell`
+  - [x] 4.2 Implement routing and `AppShell`
     - Routes /, /voting, /vote, /admin, /booking/:id and a not-found page
     - Sticky header with logo, Home and Feature Voting tabs with active highlight, My Bookings button; admin excluded from navigation
     - Page transitions; hide navigation in Presentation_Mode
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.7, 3.8_
-  - [ ] 4.3 Add locally stored room photographs and a fallback image
+  - [x] 4.3 Add locally stored room photographs and a fallback image
     - Six distinct licensed images under `src/assets/rooms/` with a licence note, plus `fallback-room.jpg`
     - _Requirements: 5.9, 5.11_
 
-- [ ] 5. Implement the home page
-  - [ ] 5.1 Implement hero and voting banner
+- [x] 5. Implement the home page
+  - [x] 5.1 Implement hero and voting banner
     - Required headings, supporting text, hero photograph with AA contrast, "Vote for a Feature" button navigating to /voting
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
-  - [ ] 5.2 Implement `BookingFilters`
+  - [x] 5.2 Implement `BookingFilters`
     - Date, start time, duration, attendees, Find Rooms; no keyword field; past and out-of-hours options disabled with explanation
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
-  - [ ] 5.3 Implement `RoomGrid` and `RoomCard`
+  - [x] 5.3 Implement `RoomGrid` and `RoomCard`
     - Six cards in 3/2/1 columns with photograph, name, location, capacity, amenities, availability status and Book Now; image fallback; loading skeletons
     - _Requirements: 5.6, 5.7, 5.8, 5.9, 2.7_
 
@@ -221,7 +221,7 @@ Implementation language is TypeScript throughout (frontend, Amplify Gen 2 backen
   - [ ] 14.1 Create steering documents and `AGENTS.md`
     - `.kiro/steering/product.md`, `tech.md`, `structure.md`, `development-rules.md`, root `AGENTS.md`, with the 12-step agent workflow and the explicit load-instructions note for Kiro Crew
     - _Requirements: 18.1, 18.2, 18.4, 18.5_
-  - [ ] 14.2 Create `docs/FEATURE_CATALOG.md`
+  - [x] 14.2 Create `docs/FEATURE_CATALOG.md`
     - Specifications only for FAVOURITE, DARK_MODE and SHARE, no implementation code
     - _Requirements: 18.3_
   - [ ] 14.3 Create the remaining documentation
