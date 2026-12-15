@@ -1,9 +1,7 @@
-import { BookMarked } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Logo } from '@/components/Logo';
-import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { MyBookingsDrawer } from '@/features/booking/MyBookingsDrawer';
 import { cn } from '@/lib/utils';
 import { usePresentation } from './presentation';
 
@@ -36,20 +34,7 @@ export function AppShell() {
                 Feature Voting
               </NavLink>
             </nav>
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="secondary">
-                  <BookMarked size={16} aria-hidden="true" />
-                  <span>My Bookings</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent>
-                <SheetTitle className="text-lg font-bold">My Bookings</SheetTitle>
-                <SheetDescription className="mt-1 text-sm text-muted">
-                  Bookings made from this browser appear here.
-                </SheetDescription>
-              </SheetContent>
-            </Sheet>
+            <MyBookingsDrawer />
           </div>
         </header>
       )}

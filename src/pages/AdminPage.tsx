@@ -1,8 +1,10 @@
+import { AdminDashboard } from '@/features/admin/AdminDashboard';
+import { AdminGate } from '@/features/admin/AdminGate';
+
 export function AdminPage() {
   return (
-    <section className="mx-auto max-w-page px-2 py-4 md:px-3">
-      <h1 className="text-3xl font-bold">Administration</h1>
-      <p className="mt-1 text-muted">The admin dashboard is added in a later task.</p>
-    </section>
+    <AdminGate>
+      <AdminDashboard />
+    </AdminGate>
   );
 }

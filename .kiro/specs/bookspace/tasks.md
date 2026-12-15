@@ -135,49 +135,49 @@ Implementation language is TypeScript throughout (frontend, Amplify Gen 2 backen
 - [x] 7. Checkpoint - Backend
   - Ensure all tests pass, run typecheck on the Amplify backend, ask the user if questions arise.
 
-- [ ] 8. Implement the booking experience
-  - [ ] 8.1 Implement `BookingModal`
+- [x] 8. Implement the booking experience
+  - [x] 8.1 Implement `BookingModal`
     - React Hook Form with the shared Zod schema, idempotency key per open, disabled submit while pending, error display with values preserved, success view with Booking_Reference
     - _Requirements: 6.1, 6.2, 6.13, 6.14, 6.15_
-  - [ ] 8.2 Implement My Bookings drawer and booking confirmation page
+  - [x] 8.2 Implement My Bookings drawer and booking confirmation page
     - Owner-scoped list, empty state, protected /booking/:id with not-found handling
     - _Requirements: 3.5, 7.1, 7.2, 7.3, 7.6_
-  - [ ] 8.3 Write component tests for the booking flow
+  - [x] 8.3 Write component tests for the booking flow
     - Six rooms displayed, capacity and availability filtering, valid booking, invalid input, overlap error, empty My Bookings
     - _Requirements: 5.6, 5.7, 5.8, 6.1, 6.13, 6.15, 7.6_
 
-- [ ] 9. Implement feature voting
-  - [ ] 9.1 Implement `useLiveResults`
+- [x] 9. Implement feature voting
+  - [x] 9.1 Implement `useLiveResults`
     - AppSync subscription, refetch on reconnect, polling every 5 seconds or less while disconnected, server clock offset for countdown
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.13_
-  - [ ] 9.2 Implement the presenter dashboard
+  - [x] 9.2 Implement the presenter dashboard
     - Two-column layout, `QrPanel` (at least 280px, quiet zone, origin-based URL, copy link), animated `VoteBar`s, live indicator, total, countdown, leading indicator, all six display states, presentation mode with Fullscreen API and failure handling
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.11, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12_
-  - [ ] 9.3 Implement `WinnerAnnouncement`
+  - [x] 9.3 Implement `WinnerAnnouncement`
     - Winner text, icon, votes, percentage, ranking, subtle celebration with reduced-motion support, separate Voting Winner, Implemented Feature and Deployed Feature states with no public deployment triggers
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5_
-  - [ ] 9.4 Implement the mobile voting page
+  - [x] 9.4 Implement the mobile voting page
     - Session validation states, large selectable cards, disabled Submit Vote until selection, confirmation screen, previous-vote restore, duplicate and network-error handling with safe retry, localStorage voter id
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 11.10_
-  - [ ] 9.5 Write component tests for voting views
+  - [x] 9.5 Write component tests for voting views
     - One test per display state, QR URL, vote submission, duplicate, closed, invalid session, Fullscreen failure, mobile viewport
     - _Requirements: 8.3, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12, 10.1, 11.3, 11.4, 11.6, 11.7, 11.8_
 
-- [ ] 10. Implement the administrator dashboard
-  - [ ] 10.1 Implement Cognito sign-in and `RequireAdmin`
+- [x] 10. Implement the administrator dashboard
+  - [x] 10.1 Implement Cognito sign-in and `RequireAdmin`
     - Authenticator-based sign-in, access-denied view for non-admins, no public sign-up
     - _Requirements: 14.1, 14.2, 14.5, 14.6_
-  - [ ] 10.2 Implement session management
+  - [x] 10.2 Implement session management
     - Name, duration presets and custom duration, create, start, stop, finalize, new round, session ID, copy link, QR view
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5_
-  - [ ] 10.3 Implement live statistics, history and Kiro Crew panel
+  - [x] 10.3 Implement live statistics, history and Kiro Crew panel
     - Live stats, previous sessions table, "Ready for Kiro Crew" panel and Copy Kiro Crew prompt button
     - _Requirements: 15.6, 15.7, 15.9, 15.10_
-  - [ ] 10.4 Write component tests for the administrator dashboard
+  - [x] 10.4 Write component tests for the administrator dashboard
     - Non-admin denial, session creation, Crew panel visible only after valid Winner, prompt content
     - _Requirements: 14.2, 15.1, 15.9, 15.10_
 
-- [ ] 11. Checkpoint - Application features
+- [x] 11. Checkpoint - Application features
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 12. Implement Kiro Crew and operations scripts

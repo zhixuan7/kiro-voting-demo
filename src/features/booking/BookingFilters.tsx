@@ -34,6 +34,12 @@ function defaults(now: Date): FormValues {
   return { date: tomorrow, startTime: '08:00', durationMin: '60', attendees: '2' };
 }
 
+/** Search used before the user has pressed Find Rooms. */
+export function defaultSearch(now: Date = new Date()): RoomSearch {
+  const d = defaults(now);
+  return { date: d.date, startTime: d.startTime, durationMin: Number(d.durationMin), attendees: Number(d.attendees) };
+}
+
 export function BookingFilters({ onSearch, now = new Date() }: { onSearch: (search: RoomSearch) => void; now?: Date }) {
   const { control, register, handleSubmit, watch } = useForm<FormValues>({ defaultValues: defaults(now) });
   const [date, startTime] = watch(['date', 'startTime']);
