@@ -79,60 +79,60 @@ Implementation language is TypeScript throughout (frontend, Amplify Gen 2 backen
     - Six cards in 3/2/1 columns with photograph, name, location, capacity, amenities, availability status and Book Now; image fallback; loading skeletons
     - _Requirements: 5.6, 5.7, 5.8, 5.9, 2.7_
 
-- [ ] 6. Implement the AWS backend
-  - [ ] 6.1 Define Cognito auth
+- [x] 6. Implement the AWS backend
+  - [x] 6.1 Define Cognito auth
     - User pool with `Admin` group, self-sign-up disabled, identity pool with guest access
     - _Requirements: 14.5, 14.6, 16.7_
-  - [ ] 6.2 Define the data layer and tables
+  - [x] 6.2 Define the data layer and tables
     - Custom queries, mutations and subscription in `amplify/data/resource.ts`
     - CDK tables with the keys and GSIs from the design (Room, Booking, BookingSlot, VotingSession, Vote, FinalizedVotingResult, Idempotency), PITR and exported physical names
     - Deny public direct writes to counters, votes and results
     - _Requirements: 12.8, 12.9, 16.1, 16.2, 16.3, 16.4, 16.5, 16.7, 19.4_
-  - [ ] 6.3 Implement the Booking Lambda
+  - [x] 6.3 Implement the Booking Lambda
     - `listRooms`, `getRoomAvailability`, `createBooking` with transactional slot reservation and idempotency, `getMyBookings`, `getBookingConfirmation`
     - Derive owner identity from the auth context; return availability without private fields; log without PII
     - _Requirements: 5.6, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 7.1, 7.2, 7.3, 7.4, 7.5, 16.6_
-  - [ ]* 6.4 Write property test for availability and capacity filtering
+  - [x]* 6.4 Write property test for availability and capacity filtering
     - **Property 4: Availability and capacity filtering**
     - **Validates: Requirements 5.6**
-  - [ ]* 6.5 Write property test for atomic and exclusive booking reservation
+  - [x]* 6.5 Write property test for atomic and exclusive booking reservation
     - Use an in-memory store modelling transaction and conditional-put semantics
     - **Property 5: Booking reservation is atomic and exclusive**
     - **Validates: Requirements 6.9, 6.10, 6.11**
-  - [ ]* 6.6 Write property test for booking submission idempotence
+  - [x]* 6.6 Write property test for booking submission idempotence
     - **Property 6: Booking submission idempotence**
     - **Validates: Requirements 6.12**
-  - [ ]* 6.7 Write property test for booking ownership isolation
+  - [x]* 6.7 Write property test for booking ownership isolation
     - **Property 7: Booking ownership isolation**
     - **Validates: Requirements 7.1, 7.2, 7.3, 7.5**
-  - [ ]* 6.8 Write property test for availability privacy
+  - [x]* 6.8 Write property test for availability privacy
     - **Property 8: Availability responses are private**
     - **Validates: Requirements 7.4**
-  - [ ] 6.9 Implement the Voting Lambda
+  - [x] 6.9 Implement the Voting Lambda
     - `createVotingSession` (demo-001 with three candidates, zero votes), `startVoting`, `closeVoting`, `getActiveVotingSession`, `getVotingResults`, `listVotingSessions`, `submitVote`
     - Server-time window checks, HMAC voter hash, transactional vote write, aggregate returned from mutations for subscription publishing
     - Admin operations verify the `Admin` group claim in code
     - _Requirements: 11.5, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 14.3, 14.4, 15.1, 15.2, 15.3, 15.8, 16.2_
-  - [ ]* 6.10 Write property test for vote acceptance rule
+  - [x]* 6.10 Write property test for vote acceptance rule
     - **Property 11: Vote acceptance rule**
     - **Validates: Requirements 12.1, 12.2, 12.3**
-  - [ ]* 6.11 Write property test for one vote per voter
+  - [x]* 6.11 Write property test for one vote per voter
     - **Property 12: One vote per voter**
     - **Validates: Requirements 12.4**
-  - [ ]* 6.12 Write property test for counter consistency
+  - [x]* 6.12 Write property test for counter consistency
     - **Property 13: Counter consistency**
     - **Validates: Requirements 12.5**
-  - [ ] 6.13 Implement the Finalizer Lambda and schedule
+  - [x] 6.13 Implement the Finalizer Lambda and schedule
     - `finalizeVoting` and `getFinalizedVotingResult`; conditional write of the Finalized_Result; EventBridge one-minute schedule finalizing expired sessions via the `status-endTime` index
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 16.2_
-  - [ ]* 6.14 Write property test for finalization idempotence and immutability
+  - [x]* 6.14 Write property test for finalization idempotence and immutability
     - **Property 15: Finalization is idempotent and immutable**
     - **Validates: Requirements 13.5, 13.6, 13.7**
-  - [ ]* 6.15 Write property test for administrative authorization
+  - [x]* 6.15 Write property test for administrative authorization
     - **Property 16: Administrative authorization**
     - **Validates: Requirements 14.3, 14.4**
 
-- [ ] 7. Checkpoint - Backend
+- [x] 7. Checkpoint - Backend
   - Ensure all tests pass, run typecheck on the Amplify backend, ask the user if questions arise.
 
 - [ ] 8. Implement the booking experience

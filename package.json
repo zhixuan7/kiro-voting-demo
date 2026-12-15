@@ -44,6 +44,7 @@
     "@aws-sdk/client-amplify": "^3.723.0",
     "@aws-sdk/client-cloudformation": "^3.723.0",
     "@aws-sdk/client-dynamodb": "^3.723.0",
+    "@aws-sdk/client-secrets-manager": "^3.1190.0",
     "@aws-sdk/lib-dynamodb": "^3.723.0",
     "@eslint/js": "^9.17.0",
     "@playwright/test": "^1.49.1",
