@@ -1,0 +1,17 @@
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.example
+amplify_outputs.json
+amplifyconfiguration.json
+.amplify
+cdk.out
+playwright-report
+test-results
+*.pem
+*.key
+credentials
+.aws
+.DS_Store
