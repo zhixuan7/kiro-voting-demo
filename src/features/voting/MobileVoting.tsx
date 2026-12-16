@@ -97,7 +97,7 @@ export function MobileVoting({ sessionId }: { sessionId: string | null }) {
     </section>
   );
   const notice = (icon: React.ReactNode, title: string, text: string) => (
-    <div role="status" className="rounded-xl border border-line bg-white p-3 text-center shadow-card">
+    <div role="status" className="rounded-xl border border-line bg-card p-3 text-center shadow-card">
       <div className="mx-auto mb-1 flex justify-center text-muted">{icon}</div>
       <h1 className="text-xl font-bold">{title}</h1>
       <p className="mt-0.5 text-muted">{text}</p>
@@ -113,7 +113,7 @@ export function MobileVoting({ sessionId }: { sessionId: string | null }) {
   }
   if (load.kind === 'error') {
     return frame(
-      <div role="alert" className="rounded-xl border border-line bg-white p-3 text-center shadow-card">
+      <div role="alert" className="rounded-xl border border-line bg-card p-3 text-center shadow-card">
         <p className="font-semibold text-danger">We could not load the voting session. Check your connection.</p>
         <Button className="mt-1.5" onClick={() => void fetchSession()}>
           Try again
@@ -129,7 +129,7 @@ export function MobileVoting({ sessionId }: { sessionId: string | null }) {
     const meta = FEATURE_CATALOG[recorded];
     const style = FEATURE_STYLES[recorded];
     return frame(
-      <div role="status" className="rounded-xl border border-line bg-white p-3 text-center shadow-card">
+      <div role="status" className="rounded-xl border border-line bg-card p-3 text-center shadow-card">
         <CheckCircle2 size={56} className="mx-auto text-success" aria-hidden="true" />
         <h1 className="mt-1 text-2xl font-bold">Thank you for voting!</h1>
         <p className="mt-0.5 text-muted">Your vote has been recorded.</p>
@@ -172,7 +172,7 @@ export function MobileVoting({ sessionId }: { sessionId: string | null }) {
               aria-checked={on}
               onClick={() => setSelected(id)}
               className={cn(
-                'flex min-h-[88px] w-full items-center gap-2 rounded-xl border-2 bg-white p-2 text-left',
+                'flex min-h-[88px] w-full items-center gap-2 rounded-xl border-2 bg-card p-2 text-left',
                 on ? 'border-brand-600 bg-brand-50' : 'border-line',
               )}
             >

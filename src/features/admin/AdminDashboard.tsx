@@ -126,7 +126,7 @@ function CreateSession({
   };
 
   return (
-    <form onSubmit={submit} noValidate aria-label="Create voting session" className="rounded-xl border border-line bg-white p-3 shadow-card">
+    <form onSubmit={submit} noValidate aria-label="Create voting session" className="rounded-xl border border-line bg-card p-3 shadow-card">
       <h2 className="text-xl font-bold">Create a voting session</h2>
       <div className="mt-1.5 grid gap-2 md:grid-cols-2">
         <label className="flex flex-col gap-0.5 text-sm font-semibold">
@@ -213,7 +213,7 @@ function SessionPanel({
 
   return (
     <section aria-label="Current session" className="grid gap-3 lg:grid-cols-[1fr_auto]">
-      <div className="rounded-xl border border-line bg-white p-3 shadow-card">
+      <div className="rounded-xl border border-line bg-card p-3 shadow-card">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 className="text-xl font-bold">{session.sessionName}</h2>
@@ -289,7 +289,7 @@ function SessionPanel({
           </section>
         )}
       </div>
-      <div className="rounded-xl border border-line bg-white p-3 shadow-card">
+      <div className="rounded-xl border border-line bg-card p-3 shadow-card">
         <QrPanel url={votingUrl} size={200} heading="Voting QR code" />
       </div>
     </section>
@@ -315,7 +315,7 @@ function History({
   onSelect: (id: string) => void;
 }) {
   return (
-    <section aria-labelledby="history-heading" className="rounded-xl border border-line bg-white p-3 shadow-card">
+    <section aria-labelledby="history-heading" className="rounded-xl border border-line bg-card p-3 shadow-card">
       <h2 id="history-heading" className="text-xl font-bold">
         Previous sessions
       </h2>

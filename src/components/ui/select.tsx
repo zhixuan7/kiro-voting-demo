@@ -10,7 +10,7 @@ export function SelectTrigger({ className, children, ...props }: ComponentPropsW
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        'flex h-5 w-full items-center justify-between rounded-md border border-slate-400 bg-white px-2 text-sm text-ink disabled:opacity-50',
+        'flex h-5 w-full items-center justify-between rounded-md border border-slate-400 bg-card px-2 text-sm text-ink disabled:opacity-50',
         className,
       )}
       {...props}
@@ -30,7 +30,7 @@ export function SelectContent({ className, children, ...props }: ComponentPropsW
         position="popper"
         sideOffset={4}
         className={cn(
-          'z-50 max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-y-auto rounded-md border border-line bg-white p-0.5 shadow-raised',
+          'z-50 max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-y-auto rounded-md border border-line bg-card p-0.5 shadow-raised',
           className,
         )}
         {...props}
